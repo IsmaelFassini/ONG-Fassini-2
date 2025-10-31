@@ -1,0 +1,242 @@
+/* ==========================================================================
+   4. COMPONENTE DE NAVEGAÇÃO (Mobile-First)
+   ========================================================================== */
+
+.site-header {
+    background: var(--color-neutral-0);
+    padding: var(--space-sm) 0;
+    box-shadow: var(--shadow-md);
+    
+    /* Fixa o header no topo durante a rolagem */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    /* Flexbox para alinhar logo e menu/hambúrguer */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-logo {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    text-decoration: none;
+    line-height: 1;
+}
+
+/* --- 4.1. Estilos do Hambúrguer (Mobile) --- */
+
+.nav-toggle {
+    display: flex; /* Visível por padrão (mobile) */
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001; /* Acima do menu */
+}
+
+.hamburger-line {
+    width: 30px;
+    height: 3px;
+    background: var(--color-primary);
+    border-radius: 3px;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Animação do Hambúrguer para 'X' */
+.nav-toggle.is-active .hamburger-line:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+}
+.nav-toggle.is-active .hamburger-line:nth-child(2) {
+    opacity: 0;
+}
+.nav-toggle.is-active .hamburger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* --- 4.2. Estilos da Lista de Navegação (Mobile) --- */
+
+.nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    /* Oculta o menu por padrão no mobile */
+    display: none;
+    
+    /* Estilo do menu "aberto" */
+    position: absolute;
+    top: 100%; /* Começa logo abaixo do header */
+    left: 0;
+    right: 0;
+    
+    background: var(--color-neutral-0);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-md);
+    
+    /* Itens empilhados verticalmente */
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+/* Classe .is-active (adicionada via JS) torna o menu visível */
+.nav-list.is-active {
+    display: flex;
+}
+
+.nav-link {
+    display: block;
+    text-decoration: none;
+    color: var(--color-neutral-900);
+    font-size: var(--font-size-lg); /* Fonte maior no mobile */
+    font-weight: var(--font-weight-medium);
+    padding: var(--space-xs);
+    border-radius: var(--border-radius-sm);
+    transition: background-color 0.2s;
+}
+
+.nav-link:hover {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+/* Dropdown no Mobile */
+.dropdown-icon {
+    display: none; /* Esconde a seta no mobile */
+}
+
+.dropdown-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    
+    /* No mobile, o submenu é apenas aninhado */
+    padding-left: var(--space-sm);
+    background-color: var(--color-neutral-100);
+    border-radius: var(--border-radius-md);
+    
+    /* Oculto por padrão, ativado via JS */
+    display: none; 
+}
+
+/* Classe .is-active (via JS) mostra o dropdown no mobile */
+.nav-item-dropdown.is-active .dropdown-menu {
+    display: block;
+}
+
+.dropdown-link {
+    display: block;
+    padding: var(--space-sm);
+    color: var(--color-neutral-700);
+    text-decoration: none;
+}
+
+/* Esconde o botão CTA (Quero Ajudar) do menu mobile para evitar redundância */
+.nav-item-cta {
+    display: none;
+}
+
+
+/* ==========================================================================
+   4.3. ESTILOS DESKTOP (Breakpoint do Design System)
+   ========================================================================== */
+
+/* (usamos --bp-lg: 992px) */
+@media (min-width: 992px) {
+
+    /* Esconde o Hambúrguer */
+    .nav-toggle {
+        display: none;
+    }
+
+    /* Exibe a lista de navegação */
+    .nav-list {
+        display: flex;
+        position: static; /* Volta ao fluxo normal */
+        flex-direction: row; /* Itens lado a lado */
+        align-items: center;
+        gap: var(--space-md);
+        padding: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .nav-link {
+        font-size: var(--font-size-md); /* Fonte de tamanho normal */
+        padding: var(--space-xs);
+    }
+    
+    /* Mostra o botão CTA no desktop */
+    .nav-item-cta {
+        display: block;
+        margin-left: var(--space-sm);
+    }
+
+    /* --- Estilos do Dropdown (Desktop) --- */
+
+    .dropdown-icon {
+        display: inline-block; /* Mostra a seta */
+        font-size: var(--font-size-xs);
+        margin-left: var(--space-xxs);
+        transition: transform 0.2s;
+    }
+
+    .nav-item-dropdown {
+        /* Define a âncora para o menu flutuante */
+        position: relative;
+    }
+    
+    .dropdown-menu {
+        /* Oculto por padrão */
+        display: none;
+        
+        /* Flutuante */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        
+        background: var(--color-neutral-0);
+        box-shadow: var(--shadow-lg);
+        border-radius: var(--border-radius-md);
+        padding: var(--space-xs);
+        min-width: 220px;
+        
+        /* Oculta o fundo aninhado do mobile */
+        background-color: var(--color-neutral-0);
+        padding-left: 0;
+    }
+
+    .dropdown-link {
+        padding: var(--space-xs) var(--space-sm);
+        color: var(--color-neutral-900);
+    }
+    .dropdown-link:hover {
+        background-color: var(--color-primary-light);
+        color: var(--color-primary);
+    }
+
+    /* Magia do CSS: Mostra o dropdown no hover (desktop) */
+    .nav-item-dropdown:hover .dropdown-menu,
+    .nav-item-dropdown:focus-within .dropdown-menu {
+        display: block;
+    }
+    
+    /* Gira a seta no hover */
+    .nav-item-dropdown:hover .dropdown-icon {
+        transform: rotate(180deg);
+    }
+    
+    /* Garante que a classe .is-active do JS não afete o layout desktop */
+    .nav-item-dropdown.is-active .dropdown-menu {
+        display: block;
+    }
+}

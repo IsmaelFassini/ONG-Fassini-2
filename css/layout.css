@@ -1,0 +1,123 @@
+/* ==========================================================================
+   2. LAYOUT (Grid, Flexbox, 12-Colunas)
+   ========================================================================== */
+
+/* 2.1. Reset Básico e Estilos Globais */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  color: var(--color-neutral-900);
+  background-color: var(--color-neutral-100);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-bold);
+  margin-top: 0;
+  margin-bottom: var(--space-md);
+  line-height: 1.2;
+}
+
+h1 { font-size: var(--font-size-xxl); }
+h2 { font-size: var(--font-size-xl); }
+h3 { font-size: var(--font-size-lg); }
+
+p {
+  margin-top: 0;
+  margin-bottom: var(--space-sm);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 2.2. LEIAUTE PRINCIPAL (CSS Grid) */
+/*
+  Usamos CSS Grid para definir as 3 áreas principais da página.
+  <body class="site-layout">
+    <header>...</header>
+    <main>...</main>
+    <footer>...</footer>
+  </body>
+*/
+.site-layout {
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* Header, Main (flexível), Footer */
+  min-height: 100vh;
+}
+
+/* 2.3. CONTAINER (Flexbox) */
+.container {
+  width: 90%;
+  max-width: var(--bp-xl);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 var(--space-md); /* Espaçamento de segurança */
+}
+
+/* 2.4. SISTEMA DE GRID CUSTOMIZADO (12 Colunas) */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-md); /* Espaçamento entre colunas */
+}
+
+/* Classes de Coluna (Mobile-first: por padrão, ocupam 12 colunas) */
+[class^="col-"] {
+  grid-column: span 12;
+}
+
+/* 2.5. BREAKPOINTS RESPONSIVOS DO GRID */
+
+/* Medium (Tablets) - 768px */
+@media (min-width: 768px) {
+  .col-md-1 { grid-column: span 1; }
+  .col-md-2 { grid-column: span 2; }
+  .col-md-3 { grid-column: span 3; }
+  .col-md-4 { grid-column: span 4; }
+  .col-md-5 { grid-column: span 5; }
+  .col-md-6 { grid-column: span 6; }
+  .col-md-7 { grid-column: span 7; }
+  .col-md-8 { grid-column: span 8; }
+  .col-md-9 { grid-column: span 9; }
+  .col-md-10 { grid-column: span 10; }
+  .col-md-11 { grid-column: span 11; }
+  .col-md-12 { grid-column: span 12; }
+}
+
+/* Large (Desktops) - 992px */
+@media (min-width: 992px) {
+  .col-lg-1 { grid-column: span 1; }
+  .col-lg-2 { grid-column: span 2; }
+  .col-lg-3 { grid-column: span 3; }
+  .col-lg-4 { grid-column: span 4; }
+  .col-lg-5 { grid-column: span 5; }
+  .col-lg-6 { grid-column: span 6; }
+  .col-lg-7 { grid-column: span 7; }
+  .col-lg-8 { grid-column: span 8; }
+  .col-lg-9 { grid-column: span 9; }
+  .col-lg-10 { grid-column: span 10; }
+  .col-lg-11 { grid-column: span 11; }
+  .col-lg-12 { grid-column: span 12; }
+}
+
+/* (Você pode adicionar .col-sm-*, .col-xl-*, .col-xxl-* seguindo o mesmo padrão) */

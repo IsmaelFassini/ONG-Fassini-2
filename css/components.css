@@ -1,0 +1,339 @@
+/* ==========================================================================
+   3. COMPONENTES (Botões, Badges, etc.)
+   ========================================================================== */
+
+/* 3.1. BOTÕES (com estados visuais) */
+.btn {
+  /* Reset */
+  display: inline-block;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+  
+  /* Estilo com Tokens */
+  padding: var(--space-xs) var(--space-md);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--border-radius-sm);
+  transition: all 0.2s ease-in-out;
+}
+
+/* Variação: Primário */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-neutral-0);
+}
+/* Estados do Primário */
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  color: var(--color-neutral-0);
+  text-decoration: none;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+.btn-primary:focus {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:disabled,
+.btn-primary[disabled] {
+  background-color: var(--color-neutral-300);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Variação: Secundário (Outline) */
+.btn-secondary {
+  background-color: var(--color-neutral-0);
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+/* Estados do Secundário */
+.btn-secondary:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+  text-decoration: none;
+}
+.btn-secondary:disabled,
+.btn-secondary[disabled] {
+  background-color: var(--color-neutral-100);
+  color: var(--color-neutral-300);
+  border-color: var(--color-neutral-300);
+  cursor: not-allowed;
+}
+
+
+/* 3.2. BADGES e TAGS */
+.badge {
+  display: inline-block;
+  padding: var(--space-xxs) var(--space-xs);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  border-radius: var(--border-radius-lg);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-success {
+  background-color: var(--color-success);
+  color: var(--color-neutral-0);
+}
+.badge-warning {
+  background-color: var(--color-warning);
+  color: var(--color-neutral-900);
+}
+.badge-danger {
+  background-color: var(--color-danger);
+  color: var(--color-neutral-0);
+}
+.badge-neutral {
+  background-color: var(--color-neutral-300);
+  color: var(--color-neutral-700);
+}
+/* ==========================================================================
+   3.3. COMPONENTE CARD (Responsivo)
+   ========================================================================== */
+
+.card {
+  display: flex; /* Habilita flexbox */
+  flex-direction: column; /* Organiza os filhos verticalmente */
+  height: 100%; /* Ocupa 100% da altura da célula do grid */
+  
+  background: var(--color-neutral-0);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden; /* Garante que a imagem não "vaze" das bordas arredondadas */
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-image {
+  width: 100%;
+  height: 200px; /* Altura fixa para a imagem */
+  object-fit: cover; /* Garante que a imagem cubra a área sem distorcer */
+}
+
+.card-content {
+  /* Este é o truque para manter o rodapé alinhado */
+  flex-grow: 1; 
+  
+  padding: var(--space-md);
+}
+
+.card-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-heading);
+  color: var(--color-primary);
+  margin-top: 0;
+  margin-bottom: var(--space-xs);
+}
+
+.card-text {
+  font-size: var(--font-size-md);
+  color: var(--color-neutral-700);
+  margin-bottom: var(--space-sm);
+}
+
+/* Container para as tags/badges */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap; /* Permite que as tags quebrem a linha */
+  gap: var(--space-xs);
+  margin-top: var(--space-sm);
+}
+
+.card-footer {
+  padding: var(--space-md);
+  padding-top: 0; /* O conteúdo acima já tem espaçamento inferior */
+  background: var(--color-neutral-0);
+}
+/* ==========================================================================
+   3.4. COMPONENTES: Formulários
+   ========================================================================== */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-md); /* Espaçamento entre campos */
+}
+
+.form-label {
+  display: block;
+  font-weight: var(--font-weight-medium);
+  color: var(--color-neutral-900);
+  margin-bottom: var(--space-xs);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  /* Box Model */
+  width: 100%;
+  padding: var(--space-xs) var(--space-sm);
+  
+  /* Tipografia e Cor */
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  color: var(--color-neutral-900);
+  
+  /* Aparência */
+  background-color: var(--color-neutral-0);
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--border-radius-sm);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* --- Estados --- */
+
+.form-input:hover {
+  border-color: var(--color-neutral-700);
+}
+
+/* Foco Padrão (Azul) */
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+/* --- VALIDAÇÃO VISUAL (HTML5) --- */
+
+/* Válido */
+.form-input:valid {
+  border-color: var(--color-success);
+}
+
+.form-input:valid:focus {
+  border-color: var(--color-success);
+  box-shadow: 0 0 0 3px var(--color-success-light);
+}
+
+/* Inválido */
+.form-input:invalid {
+  border-color: var(--color-danger);
+}
+
+.form-input:invalid:focus {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 3px var(--color-danger-light);
+}
+
+
+/* --- Agrupamento (Fieldset) --- */
+
+fieldset {
+  border: 1px solid var(--color-neutral-300);
+  border-radius: var(--border-radius-md);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  background-color: var(--color-neutral-0);
+  box-shadow: var(--shadow-sm);
+}
+
+legend {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  font-family: var(--font-family-heading);
+  color: var(--color-primary);
+  padding: 0 var(--space-xs);
+  margin-left: var(--space-sm);
+}
+/* ==========================================================================
+   3.5. COMPONENTES: Alertas
+   ========================================================================== */
+
+.alert {
+  /* Box Model */
+  display: flex;
+  align-items: flex-start; /* Alinha o texto e o botão pela parte de cima */
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  border: 1px solid;
+  border-radius: var(--border-radius-sm);
+  
+  /* Tipografia */
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+}
+
+.alert-text {
+  flex-grow: 1; /* Faz o texto ocupar o espaço disponível */
+  margin-right: var(--space-sm);
+}
+
+/* Botão de Fechar */
+.alert-close {
+  /* Reset */
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  
+  /* Aparência */
+  flex-shrink: 0; /* Impede que o botão encolha */
+  color: inherit; /* Herda a cor do texto do .alert */
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.alert-close:hover {
+  opacity: 1;
+}
+
+.alert-close:focus {
+  outline: 2px solid currentColor; /* Usa a cor do texto herdada */
+  outline-offset: 2px;
+  opacity: 1;
+}
+
+/* --- Variações de Cor --- */
+
+/* Sucesso */
+.alert-success {
+  color: var(--color-success);
+  background-color: var(--color-success-light);
+  border-color: var(--color-success);
+}
+
+/* Perigo / Erro */
+.alert-danger {
+  color: var(--color-danger);
+  background-color: var(--color-danger-light);
+  border-color: var(--color-danger);
+}
+
+/* Aviso */
+.alert-warning {
+  color: var(--color-warning-light); /* Texto escuro para contraste no amarelo */
+  background-color: var(--color-warning);
+  border-color: var(--color-warning);
+}
+/* No .alert-warning, o botão fica muito claro, vamos escurecê-lo */
+.alert-warning .alert-close {
+  color: var(--color-neutral-900);
+}
+
+
+/* Informação */
+.alert-info {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
